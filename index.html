@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AURORA · 极光影境</title>
+<style>
+  :root{
+    --c1:#7b2ff7; --c2:#f107a3; --c3:#00d4ff; --bg:#05060f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 800px at 20% 10%, #12123a 0%, var(--bg) 55%) fixed;
+    color:#eaeaf5; overflow-x:hidden; position:relative; min-height:100vh;
+  }
+  #stars{position:fixed;inset:0;z-index:0;}
+  .glow{
+    position:fixed;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle, rgba(123,47,247,.35), rgba(241,7,163,.15) 40%, transparent 70%);
+    filter:blur(30px);pointer-events:none;z-index:1;transform:translate(-50%,-50%);
+  }
+  .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;filter:blur(60px);opacity:.55;}
+  .aurora span{position:absolute;display:block;width:45vw;height:45vw;border-radius:50%;
+    background:linear-gradient(90deg,var(--c1),var(--c3));mix-blend-mode:screen;animation:float 20s linear infinite;}
+  .aurora span:nth-child(1){top:-10%;left:-10%;background:linear-gradient(90deg,#7b2ff7,#00d4ff);}
+  .aurora span:nth-child(2){bottom:-20%;right:-5%;background:linear-gradient(90deg,#f107a3,#7b2ff7);animation-duration:26s;}
+  .aurora span:nth-child(3){top:40%;left:50%;background:linear-gradient(90deg,#00d4ff,#f107a3);animation-duration:32s;}
+  @keyframes float{
+    0%{transform:translate(0,0) scale(1);}
+    33%{transform:translate(12vw,8vh) scale(1.2);}
+    66%{transform:translate(-8vw,-6vh) scale(.9);}
+    100%{transform:translate(0,0) scale(1);}
+  }
+  .wrap{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 24px;}
+  header{display:flex;justify-content:space-between;align-items:center;padding:26px 0;}
+  .logo{font-weight:800;font-size:22px;letter-spacing:4px;
+    background:linear-gradient(90deg,var(--c3),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  nav a{color:#b9bad0;text-decoration:none;margin-left:28px;font-size:14px;transition:.3s;position:relative;}
+  nav a:hover{color:#fff;}
+  nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;
+    background:linear-gradient(90deg,var(--c1),var(--c2));transition:.3s;}
+  nav a:hover::after{width:100%;}
+  .hero{text-align:center;padding:90px 0 70px;}
+  .badge{display:inline-block;padding:6px 16px;border:1px solid rgba(255,255,255,.18);
+    border-radius:999px;font-size:12px;letter-spacing:2px;color:#c9cbe6;backdrop-filter:blur(8px);}
+  .hero h1{font-size:clamp(44px,9vw,92px);line-height:1.05;margin:26px 0;font-weight:900;
+    background:linear-gradient(120deg,#fff 0%,var(--c3) 30%,var(--c1) 60%,var(--c2) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    background-size:200% 200%;animation:shine 6s ease infinite;}
+  @keyframes shine{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+  .hero p{max-width:620px;margin:0 auto;color:#a9abcc;font-size:17px;line-height:1.7;}
+  .cta{margin-top:40px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+  .btn{padding:14px 34px;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;
+    border:none;transition:transform .25s, box-shadow .25s;text-decoration:none;display:inline-block;}
+  .btn-primary{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;
+    box-shadow:0 10px 30px rgba(123,47,247,.4);}
+  .btn-primary:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(241,7,163,.5);}
+  .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);}
+  .btn-ghost:hover{transform:translateY(-4px);background:rgba(255,255,255,.12);}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;padding:60px 0;}
+  .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    border-radius:20px;padding:30px;backdrop-filter:blur(14px);position:relative;overflow:hidden;
+    transition:transform .3s, border-color .3s;}
+  .card::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;
+    background:linear-gradient(90deg,var(--c3),var(--c2));transform:scaleX(0);transform-origin:left;transition:.4s;}
+  .card:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.3);}
+  .card:hover::before{transform:scaleX(1);}
+  .card .ico{width:54px;height:54px;border-radius:14px;margin-bottom:16px;
+    background:linear-gradient(135deg,var(--c1),var(--c3));display:flex;align-items:center;justify-content:center;}
+  .card .ico::before{content:"";width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.9);}
+  .card h3{font-size:19px;margin-bottom:10px;color:#fff;}
+  .card p{font-size:14px;color:#a9abcc;line-height:1.65;}
+  .stats{display:flex;justify-content:space-around;flex-wrap:wrap;gap:24px;
+    padding:50px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);}
+  .stat{text-align:center;}
+  .stat .num{font-size:44px;font-weight:900;background:linear-gradient(90deg,var(--c3),var(--c2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .lbl{color:#a9abcc;font-size:13px;letter-spacing:1px;margin-top:6px;}
+  footer{text-align:center;padding:40px 0;color:#6f7190;font-size:13px;letter-spacing:1px;}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s, transform .8s;}
+  .reveal.show{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <div class="glow" id="glow"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="logo">AURORA</div>
+      <nav><a href="#">首页</a><a href="#">特性</a><a href="#">作品</a><a href="#">关于</a></nav>
+    </header>
+
+    <section class="hero reveal">
+      <span class="badge">NEXT-GEN WEB EXPERIENCE</span>
+      <h1>让创意<br/>在光影中流动</h1>
+      <p>融合极光渐变、粒子星空与玻璃拟态的现代网页模板。每一次滚动、每一次悬停，都是一场视觉的呼吸。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#">开始探索</a>
+        <a class="btn btn-ghost" href="#">查看文档</a>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card reveal"><div class="ico"></div><h3>粒子星空</h3><p>Canvas 实时渲染的动态星空，星点缓缓漂移，营造沉浸式深空氛围。</p></div>
+      <div class="card reveal"><div class="ico"></div><h3>玻璃拟态</h3><p>backdrop-filter 打造的半透明磨砂卡片，层次通透，质感高级。</p></div>
+      <div class="card reveal"><div class="ico"></div><h3>渐变流光</h3><p>标题文字随时间流转的霓虹渐变，配合极光背景，色彩鲜活不刺眼。</p></div>
+      <div class="card reveal"><div class="ico"></div><h3>鼠标光斑</h3><p>跟随指针移动的柔光光晕，让页面与用户产生细腻的实时互动。</p></div>
+      <div class="card reveal"><div class="ico"></div><h3>响应式布局</h3><p>自适应网格与流体字号，从手机到桌面都能完美呈现。</p></div>
+      <div class="card reveal"><div class="ico"></div><h3>滚动显现</h3><p>IntersectionObserver 驱动的入场动画，元素随视口优雅浮现。</p></div>
+    </section>
+
+    <section class="stats reveal">
+      <div class="stat"><div class="num" data-to="98">0</div><div class="lbl">视觉评分</div></div>
+      <div class="stat"><div class="num" data-to="120">0</div><div class="lbl">动效帧率</div></div>
+      <div class="stat"><div class="num" data-to="26">0</div><div class="lbl">渐变配色</div></div>
+      <div class="stat"><div class="num" data-to="100">0</div><div class="lbl">纯前端实现</div></div>
+    </section>
+
+    <footer>2026 AURORA · Crafted with light and code</footer>
+  </div>
+
+<script>
+  const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+    pts=Array.from({length:Math.min(140, Math.floor(W*H/12000))},()=>({
+      x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,
+      vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,a:Math.random()}));}
+  resize();addEventListener('resize',resize);
+  function draw(){ctx.clearRect(0,0,W,H);
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;p.a+=.02;
+      if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.globalAlpha=.4+Math.sin(p.a)*.4;
+      ctx.fillStyle='#cfe0ff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
+    ctx.globalAlpha=1;requestAnimationFrame(draw);}
+  draw();
+
+  const glow=document.getElementById('glow');
+  addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
+
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('show')}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const nio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){
+    const el=en.target,to=+el.dataset.to;let n=0;
+    const t=setInterval(()=>{n+=Math.ceil(to/40);if(n>=to){n=to;clearInterval(t);}el.textContent=n;},28);
+    nio.unobserve(el);}}),{threshold:.5});
+  document.querySelectorAll('.num').forEach(el=>nio.observe(el));
+</script>
+</body>
+</html>
